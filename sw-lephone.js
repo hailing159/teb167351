@@ -18,6 +18,8 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('notificationclick', event => {event.notification.close();const chatId=event.notification.data&&event.notification.data.chatId;event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(clients=>{const client=clients.find(c=>c.visibilityState==='visible')||clients[0];if(client){client.focus();return new Promise(resolve=>{setTimeout(()=>{client.postMessage({type:'open_chat',chatId:chatId});resolve();},800);});}return self.clients.openWindow('./').then(newClient=>{if(newClient&&chatId){setTimeout(()=>newClient.postMessage({type:'open_chat',chatId:chatId}),2000);}});}).catch(()=>{}));});
 
+self.addEventListener('push',event=>{let d={};try{d=event.data?event.data.json():{};}catch(e){d={body:event.data?event.data.text():''};}event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{if(d.tag!=='push-test'&&list.some(c=>c.visibilityState==='visible'))return;return self.registration.showNotification(d.title||'新消息',{body:d.body||'',tag:d.tag||('chat-'+(d.chatId||'')),renotify:true,icon:'icon-lephone.png',badge:'icon-lephone.png',data:{chatId:d.chatId||null}});}));});
+
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
