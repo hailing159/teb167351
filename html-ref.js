@@ -357,4 +357,156 @@ html body #chat-input-area #chat-input {
 /*
 #chat-settings-btn::before{content:"";display:block;width:26px;height:26px;border-radius:50%;background-image:var(--user-avatar);background-size:cover;}
 #chat-settings-btn img{display:none!important;}
-*/`]];
+*/`],
+['翻译格式美化',`/* ===== 翻译美化：挂在气泡外面 ===== */
+.message-bubble .content:has(> .translation-area[style*="block"]) {
+  display: table !important;
+  overflow: visible !important;
+}
+
+.message-bubble .content > .translation-area[style*="block"] {
+  display: table-caption !important;
+  caption-side: bottom;
+  position: relative;
+  z-index: 5;
+  width: auto !important;
+  margin: -6px 0 0 !important;   /* 重叠量 */
+  padding: 0 8px !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.message-bubble .content .translation-content {
+  min-width: 10em;   /* 防止短句气泡把翻译挤成竖排 */
+  padding: 0 !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600;
+  line-height: 1.4;
+  text-shadow:
+    -1px -1px 0 #777,  1px -1px 0 #777,
+    -1px  1px 0 #777,  1px  1px 0 #777,
+     0 -1px 0 #777,    0  1px 0 #777,
+    -1px  0 0 #777,    1px  0 0 #777;
+}
+
+.message-bubble .content,
+.message-bubble .content::before,
+.message-bubble .content::after,
+.message-bubble .translation-area {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 隐藏信息图标固定在原气泡角上 */
+.message-bubble .content:has(> .translation-area[style*="block"]) > .hidden-info-icon {
+  top: auto !important;
+  bottom: auto !important;
+  margin-top: -7px !important;
+}`],
+['翻译格式黑底白字',`/* ===== 翻译美化：挂在气泡外面 ===== */
+.message-bubble .content:has(> .translation-area[style*="block"]) {
+  display: table !important;
+  overflow: visible !important;
+}
+
+.message-bubble .content > .translation-area[style*="block"] {
+  display: table-caption !important;
+  caption-side: bottom;
+  position: relative;
+  z-index: 5;
+  width: auto !important;
+  margin: -6px 0 0 !important;   /* 重叠量 */
+  padding: 0 8px !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.message-bubble .content .translation-content {
+  min-width: 10em;   /* 防止短句气泡把翻译挤成竖排 */
+  padding: 0 !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600;
+  line-height: 1.4;
+  text-shadow:
+    -1px -1px 0 #777,  1px -1px 0 #777,
+    -1px  1px 0 #777,  1px  1px 0 #777,
+     0 -1px 0 #777,    0  1px 0 #777,
+    -1px  0 0 #777,    1px  0 0 #777;
+}
+
+/* ===== 黑底白字 ===== */
+.message-bubble .content > .translation-area[style*="block"] {
+  margin-top: -10px !important;
+  padding: 0 !important;
+}
+
+.message-bubble .content .translation-content {
+  display: inline-block;
+  min-width: 0;
+  padding: 4px 10px !important;
+  background: #1c1c1c !important;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2) !important;
+  color: #fff !important;
+  font-weight: 400;
+  text-shadow: none !important;
+  text-align: left;
+}
+  
+  /* 隐藏信息图标固定在原气泡角上 */
+.message-bubble .content:has(> .translation-area[style*="block"]) > .hidden-info-icon {
+  top: auto !important;
+  bottom: auto !important;
+  margin-top: -7px !important;
+}`],['翻译：直接盖在气泡上',`/* ===== 翻译：直接盖在气泡上，不占位置 ===== */
+.message-bubble .content {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+.message-bubble .content > .translation-area {
+  position: absolute !important;
+  left: 8px;
+  bottom: -8px;          /* 越大越往上盖住原文 */
+  z-index: 20;
+  width: max-content !important;
+  max-width: 65vw !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;  /* 不挡长按气泡 */
+}
+
+.message-bubble .content .translation-content {
+  padding: 0 !important;
+  color: #fff !important;
+  font-weight: 600;
+  line-height: 1.4;
+  text-shadow:
+    -1px -1px 0 #777,  1px -1px 0 #777,
+    -1px  1px 0 #777,  1px  1px 0 #777,
+     0 -1px 0 #777,    0  1px 0 #777,
+    -1px  0 0 #777,    1px  0 0 #777;
+}
+
+/* ===== 翻译背景：配绿色气泡 ===== */
+.message-bubble .content > .translation-area {
+  background: #F7F9F2 !important;
+  border: 1px solid #BDCFA5 !important;
+  border-radius: 6px !important;
+  padding: 3px 8px !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,.12) !important;
+}
+
+.message-bubble .content .translation-content {
+  color: #666 !important;
+  font-weight: 400;
+  text-shadow: none !important;
+}`]
+];
